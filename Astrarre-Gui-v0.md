@@ -66,6 +66,230 @@ public class TestItem extends Item {
 Opening it should create a GUI that looks something like this\
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_0.png?raw=true)
 
+Well that's neat, ain't it? We're missing slots though, so let's add those
+```java
+...
+
+for(int inventoryRow = 0; inventoryRow < 3; ++inventoryRow) {
+	for(int inventoryColumn = 0; inventoryColumn < 9; ++inventoryColumn) {
+		Slot slot = Slot.inventorySlot(container, entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
+		slot.setTransformation(Transformation.translate(6 + inventoryColumn * 18, 82 + inventoryRow * 18, 0));
+		center.add(slot);
+	}
+}
+
+for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
+	Slot slot = Slot.inventorySlot(container, entity.inventory, hotbarIndex);
+	slot.setTransformation(Transformation.translate(6 + hotbarIndex * 18, 140, 0));
+	center.add(slot);
+}
+```
+![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_1.png?raw=true)
+
+Easy right? There are other Drawables in the API, but now it's time to learn how to make your own.
+
 Making your own drawable
 ---
-I will take you through a step by step process of making your very own `Drawable`
+I will take you through a step by step process of making your very own `Drawable`\
+**Remember, if you extend another drawable class, you MUST use the constructor that takes a DrawableRegistry.Entry parameter**\
+(if there are none, I probably forgot to add it, open a bug report)\
+We start with this
+```java
+import io.github.astrarre.gui.v0.api.Drawable;
+import io.github.astrarre.gui.v0.api.DrawableRegistry;
+import io.github.astrarre.gui.v0.api.RootContainer;
+import io.github.astrarre.networking.v0.api.io.Input;
+import io.github.astrarre.networking.v0.api.io.Output;
+import io.github.astrarre.rendering.v0.api.Graphics3d;
+import io.github.astrarre.util.v0.api.Id;
+
+public class TestDrawable extends Drawable {
+	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
+	public TestDrawable(RootContainer rootContainer) {
+		super(rootContainer, ENTRY);
+		// this is the normal constructor, take params, do whatever
+	}
+
+	public TestDrawable(RootContainer rootContainer, Input input) {
+		super(rootContainer, ENTRY);
+		// this constructor is only called on the client, and is where you deserialize your component
+	}
+
+	@Override
+	protected void render0(Graphics3d graphics, float tickDelta) {
+		// this is where you render your component
+	}
+
+	@Override
+	protected void write0(Output output) {
+		// this method is called when the component is to be serialized to the client
+	}
+
+	/**
+	 * this must be called in your mod initializer
+	 */
+	public static void init() {}
+}
+```
+let's make a simple power meter. For that, we need to know how much power there is
+```java
+public class TestDrawable extends Drawable {
+	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
+	protected int power = 32;
+
+	public TestDrawable(RootContainer rootContainer) {
+		super(rootContainer, ENTRY);
+		this.setBounds(Polygon.rectangle(40, 9)); // we set the bounds here for when we want to listen to mouse events
+	}
+
+	public TestDrawable(RootContainer rootContainer, Input input) {...}
+
+	@Override
+	protected void render0(Graphics3d graphics, float tickDelta) {
+		// this is where you render your component
+		// first we draw a background
+		graphics.fillRect(40, 9, Graphics3d.getARGB(255, 255,255));
+		// then we fill a bar up to whatever our power level is
+		graphics.fillGradient(Math.min(this.power, 40), 9, 0xff00ffaa, 0xffaaff00);
+	}
+
+...
+}
+```
+
+It should look something like this
+![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_2.png?raw=true)
+
+This is great and all, but we want to be able to set this value from the server. Drawables can communicate with one another by sending packets between the server and client.
+
+```java
+import io.github.astrarre.gui.v0.api.Drawable;
+import io.github.astrarre.gui.v0.api.DrawableRegistry;
+import io.github.astrarre.gui.v0.api.RootContainer;
+import io.github.astrarre.networking.v0.api.io.Input;
+import io.github.astrarre.networking.v0.api.io.Output;
+import io.github.astrarre.rendering.v0.api.Graphics3d;
+import io.github.astrarre.rendering.v0.api.util.Polygon;
+import io.github.astrarre.util.v0.api.Id;
+
+public class TestDrawable extends Drawable {
+	/**
+	 * our 'update power level' packet id
+	 */
+	private static final int UPDATE_POWER = 0;
+	
+	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
+	protected int power;
+
+	public TestDrawable(RootContainer rootContainer) {...}
+
+	public TestDrawable(RootContainer rootContainer, Input input) {
+		super(rootContainer, ENTRY);
+		this.power = input.readInt();
+	}
+
+	/**
+	 * sets the power and sync's its value to the client, if called on the client, it is ignored
+	 */
+	public void setPower(int power) {
+		if(this.rootContainer.isClient()) {
+			this.power = power;
+			// this sends the power level to the client
+			this.sendToClients(UPDATE_POWER, output -> {
+				output.writeInt(power);
+			});
+		}
+	}
+	
+	@Override // here, we handle the packet, this method is called on the client side
+	protected void receiveFromServer(int channel, Input input) {
+		super.receiveFromServer(channel, input); // remember to call super!
+		if(channel == UPDATE_POWER) {
+			this.power = input.readInt();
+		}
+	}
+
+	@Override
+	protected void render0(Graphics3d graphics, float tickDelta) {...}
+
+	@Override
+	protected void write0(Output output) {
+		output.writeInt(this.power);
+	}
+
+	...
+}
+```
+
+Now, when `setPower` is called on the server, the GUI will update appropriately.\
+**Remember, if sending data from the client to the server, you MUST sanitize your inputs!** (the other way around is important too of course)\
+The gradient is the wrong way around, but you can draw the power bar vertically and rotate it (more info on the rendering docs)
+
+Our power bar is inaccessible, it's just a blue-green bar, what does it mean? Let's add an info label to it that tells the user what the power bar means when they hover over it.
+
+```java
+...
+
+public class TestDrawable extends Drawable implements Interactable {
+	// use a translateable text when possible I'm just lazy
+	private static final List<Text> TEXT = ImmutableList.of(new LiteralText("The amount of power contained in this item"));
+
+	...
+
+	@Environment(EnvType.CLIENT)
+	protected boolean isHover;
+
+	public TestDrawable(RootContainer rootContainer) {...}
+
+	public TestDrawable(RootContainer rootContainer, Input input) {...}
+
+	/**
+	 * sets the power and sync's its value to the client, if called on the client, it is ignored
+	 */
+	public void setPower(int power) {
+		if(this.rootContainer.isClient()) {
+			this.power = power;
+			// this sends the power level to the client
+			this.sendToClients(UPDATE_POWER, output -> {
+				output.writeInt(power);
+			});
+		}
+	}
+
+	@Override
+	protected void receiveFromServer(int channel, Input input) {...}
+
+	private static final Transformation TRANSLATE = Transformation.translate(7, 0, 0);
+	@Override
+	protected void render0(Graphics3d graphics, float tickDelta) {
+		graphics.drawTexture(AstrarreIcons.INFO);
+		try(Close close = graphics.applyTransformation(TRANSLATE)) { // shift the power bar 9 pixels to the right to leave space for the icon
+			// this is where you render your component
+			// first we draw a background
+			graphics.fillRect(40, 7, Graphics3d.getARGB(255, 255, 255));
+			// then we fill a bar up to whatever our power level is
+			graphics.fillGradient(Math.min(this.power, 40), 7, 0xff00ffaa, 0xffaaff00);
+		}
+
+		if(this.isHover) {
+			graphics.drawTooltip(TEXT);
+			this.isHover = false;
+		}
+	}
+
+	@Override
+	protected void write0(Output output) {...}
+
+	@Override
+	public boolean mouseHover(double mouseX, double mouseY) {
+		if(mouseX <= 9) { // within the icon space
+			this.isHover = true;
+		}
+		return false;
+	}
+...
+}
+```
+
+Boom
+![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_3.png?raw=true)

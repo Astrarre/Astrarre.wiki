@@ -293,3 +293,39 @@ public class TestDrawable extends Drawable implements Interactable {
 
 Boom
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_3.png?raw=true)
+
+Those packets are kindof verbose, you can use SyncedProperties with GUI components
+```java
+public class TestDrawable extends Drawable implements Interactable {
+	...
+	public final SyncedProperty<Integer> power = this.createClientSyncedProperty(ToPacketSerializer.INTEGER, "power");
+	...
+
+	public TestDrawable(RootContainer rootContainer) {
+		super(rootContainer, ENTRY);
+		this.setBounds(Polygon.rectangle(47, 7)); // make longer and thinner to align with icon
+		if (!rootContainer.isClient()) {
+			this.power.set(0); // make sure to init, null by default
+		}
+	}
+
+	...
+
+	@Override
+	protected void render0(Graphics3d graphics, float tickDelta) {
+		graphics.drawTexture(AstrarreIcons.INFO);
+		try (Close close = graphics.applyTransformation(TRANSLATE)) {
+			...
+			graphics.fillGradient(Math.min(this.power.get(), 40), 7, 0xff00ffaa, 0xffaaff00);
+		}
+
+		...
+	}
+
+	@Override
+	protected void write0(Output output) {}
+
+	@Override
+	public boolean mouseHover(double mouseX, double mouseY) {...}
+}
+```

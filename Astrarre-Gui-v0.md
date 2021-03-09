@@ -282,10 +282,17 @@ public class TestDrawable extends Drawable implements Interactable {
 
 	@Override
 	public boolean mouseHover(double mouseX, double mouseY) {
-		if(mouseX <= 9) { // within the icon space
-			this.isHover = true;
-		}
-		return false;
+		return mouseX <= 9;
+	}
+
+	@Override
+	public void mouseHover(double mouseX, double mouseY) {
+		this.isHover = true;
+	}
+
+	@Override
+	public void onLoseHover() {
+		this.isHover = false;
 	}
 ...
 }
@@ -325,7 +332,6 @@ public class TestDrawable extends Drawable implements Interactable {
 	@Override
 	protected void write0(Output output) {}
 
-	@Override
-	public boolean mouseHover(double mouseX, double mouseY) {...}
+	...
 }
 ```

@@ -33,15 +33,15 @@ protected static void open(ServerPlayerEntity entity, RootContainer container) {
 	// the content panel is the panel of the entire screen. It's origin is at [0, 0] (the top left of the screen)
 	Panel contentPanel = container.getContentPanel();
 	// to emulate minecraft guis, we want to make the background go dark-ish
-	contentPanel.add(new DarkenedBackground(container));
+	contentPanel.add(new DarkenedBackground());
 	// we want our gui to be in the middle of the screen, so
 	// This object will re-translate itself every time the screen resizes such that the center of the panel is aligned with the center of the screen
-	CenteringPanel center = new CenteringPanel(container, 175, 165);
+	CenteringPanel center = new CenteringPanel(175, 165);
 	contentPanel.add(center);
 	// here, we create a beveled rectangle. 'Bevel' is an outline, this component is basically just a grey rectangle with a special border 
 	// (this is the same one minecraft guis use)
 	// we use the shortcut constructor to tell the beveled rectangle to fill up the entire centering panel
-	center.add(new BeveledRectangle(container, center));
+	center.add(new BeveledRectangle(center));
 }
 ```
 
@@ -72,14 +72,14 @@ Well that's neat, ain't it? We're missing slots though, so let's add those
 
 for(int inventoryRow = 0; inventoryRow < 3; ++inventoryRow) {
 	for(int inventoryColumn = 0; inventoryColumn < 9; ++inventoryColumn) {
-		Slot slot = Slot.inventorySlot(container, entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
+		Slot slot = Slot.inventorySlot(entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
 		slot.setTransformation(Transformation.translate(6 + inventoryColumn * 18, 82 + inventoryRow * 18, 0));
 		center.add(slot);
 	}
 }
 
 for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
-	Slot slot = Slot.inventorySlot(container, entity.inventory, hotbarIndex);
+	Slot slot = Slot.inventorySlot(entity.inventory, hotbarIndex);
 	slot.setTransformation(Transformation.translate(6 + hotbarIndex * 18, 140, 0));
 	center.add(slot);
 }

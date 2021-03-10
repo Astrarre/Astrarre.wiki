@@ -105,23 +105,23 @@ import io.github.astrarre.util.v0.api.Id;
 
 public class TestDrawable extends Drawable {
 	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
-	public TestDrawable(RootContainer rootContainer) {
-		super(rootContainer, ENTRY);
+	public TestDrawable() {
+		super(ENTRY);
 		// this is the normal constructor, take params, do whatever
 	}
 
-	public TestDrawable(RootContainer rootContainer, Input input) {
-		super(rootContainer, ENTRY);
+	private TestDrawable(Input input) {
+		super(ENTRY);
 		// this constructor is only called on the client, and is where you deserialize your component
 	}
 
 	@Override
-	protected void render0(Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
 		// this is where you render your component
 	}
 
 	@Override
-	protected void write0(Output output) {
+	protected void write0(RootContainer rootContainer, Output output) {
 		// this method is called when the component is to be serialized to the client
 	}
 
@@ -137,15 +137,15 @@ public class TestDrawable extends Drawable {
 	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
 	protected int power = 32;
 
-	public TestDrawable(RootContainer rootContainer) {
-		super(rootContainer, ENTRY);
+	public TestDrawable() {
+		super(ENTRY);
 		this.setBounds(Polygon.rectangle(40, 9)); // we set the bounds here for when we want to listen to mouse events
 	}
 
-	public TestDrawable(RootContainer rootContainer, Input input) {...}
+	... // we don't need to set the bounds in our input ctor
 
 	@Override
-	protected void render0(Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
 		// this is where you render your component
 		// first we draw a background
 		graphics.fillRect(40, 9, Graphics3d.getARGB(255, 255,255));
@@ -181,10 +181,10 @@ public class TestDrawable extends Drawable {
 	private static final DrawableRegistry.Entry ENTRY = DrawableRegistry.register(Id.create("mymod", "drawable"), TestDrawable::new);
 	protected int power;
 
-	public TestDrawable(RootContainer rootContainer) {...}
+	public TestDrawable() {...}
 
-	public TestDrawable(RootContainer rootContainer, Input input) {
-		super(rootContainer, ENTRY);
+	public TestDrawable(Input input) {
+		super(ENTRY);
 		this.power = input.readInt();
 	}
 
@@ -192,7 +192,7 @@ public class TestDrawable extends Drawable {
 	 * sets the power and sync's its value to the client, if called on the client, it is ignored
 	 */
 	public void setPower(int power) {
-		if(this.rootContainer.isClient()) {
+		if(this.isClient()) {
 			this.power = power;
 			// this sends the power level to the client
 			this.sendToClients(UPDATE_POWER, output -> {
@@ -202,18 +202,17 @@ public class TestDrawable extends Drawable {
 	}
 	
 	@Override // here, we handle the packet, this method is called on the client side
-	protected void receiveFromServer(int channel, Input input) {
-		super.receiveFromServer(channel, input); // remember to call super!
+	protected void receiveFromServer(RootContainer container, int channel, Input input) {
+		super.receiveFromServer(container, channel, input); // remember to call super!
 		if(channel == UPDATE_POWER) {
 			this.power = input.readInt();
 		}
 	}
 
-	@Override
-	protected void render0(Graphics3d graphics, float tickDelta) {...}
+	...
 
 	@Override
-	protected void write0(Output output) {
+	protected void write0(RootContainer rootContainer, Output output) {
 		output.writeInt(this.power);
 	}
 
@@ -239,15 +238,13 @@ public class TestDrawable extends Drawable implements Interactable {
 	@Environment(EnvType.CLIENT)
 	protected boolean isHover;
 
-	public TestDrawable(RootContainer rootContainer) {...}
-
-	public TestDrawable(RootContainer rootContainer, Input input) {...}
+	...
 
 	/**
 	 * sets the power and sync's its value to the client, if called on the client, it is ignored
 	 */
 	public void setPower(int power) {
-		if(this.rootContainer.isClient()) {
+		if(this.isClient()) {
 			this.power = power;
 			// this sends the power level to the client
 			this.sendToClients(UPDATE_POWER, output -> {
@@ -256,12 +253,11 @@ public class TestDrawable extends Drawable implements Interactable {
 		}
 	}
 
-	@Override
-	protected void receiveFromServer(int channel, Input input) {...}
+	...
 
 	private static final Transformation TRANSLATE = Transformation.translate(7, 0, 0);
 	@Override
-	protected void render0(Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
 		graphics.drawTexture(AstrarreIcons.INFO);
 		try(Close close = graphics.applyTransformation(TRANSLATE)) { // shift the power bar 9 pixels to the right to leave space for the icon
 			// this is where you render your component
@@ -277,21 +273,20 @@ public class TestDrawable extends Drawable implements Interactable {
 		}
 	}
 
-	@Override
-	protected void write0(Output output) {...}
+	...
 
 	@Override
-	public boolean mouseHover(double mouseX, double mouseY) {
+	public boolean mouseHover(RootContainer rootContainer, double mouseX, double mouseY) {
 		return mouseX <= 9;
 	}
 
 	@Override
-	public void mouseHover(double mouseX, double mouseY) {
+	public void mouseHover(RootContainer rootContainer, double mouseX, double mouseY) {
 		this.isHover = true;
 	}
 
 	@Override
-	public void onLoseHover() {
+	public void onLoseHover(RootContainer rootContainer) {
 		this.isHover = false;
 	}
 ...
@@ -301,25 +296,22 @@ public class TestDrawable extends Drawable implements Interactable {
 Boom
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_3.png?raw=true)
 
-Those packets are kindof verbose, you can use SyncedProperties with GUI components
+Those packets are kind of verbose, you can use SyncedProperties with GUI components
 ```java
 public class TestDrawable extends Drawable implements Interactable {
 	...
-	public final SyncedProperty<Integer> power = this.createClientSyncedProperty(ToPacketSerializer.INTEGER, "power");
+	public final SyncedProperty<Integer> power = this.createClientSyncedProperty(ToPacketSerializer.INTEGER, "power", 0);
 	...
 
-	public TestDrawable(RootContainer rootContainer) {
-		super(rootContainer, ENTRY);
+	public TestDrawable() {
+		super(ENTRY);
 		this.setBounds(Polygon.rectangle(47, 7)); // make longer and thinner to align with icon
-		if (!rootContainer.isClient()) {
-			this.power.set(0); // make sure to init, null by default
-		}
 	}
 
 	...
 
 	@Override
-	protected void render0(Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
 		graphics.drawTexture(AstrarreIcons.INFO);
 		try (Close close = graphics.applyTransformation(TRANSLATE)) {
 			...
@@ -330,7 +322,7 @@ public class TestDrawable extends Drawable implements Interactable {
 	}
 
 	@Override
-	protected void write0(Output output) {}
+	protected void write0(RootContainer rootContainer, Output output) {}
 
 	...
 }

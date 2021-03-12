@@ -72,14 +72,14 @@ Well that's neat, ain't it? We're missing slots though, so let's add those
 
 for(int inventoryRow = 0; inventoryRow < 3; ++inventoryRow) {
 	for(int inventoryColumn = 0; inventoryColumn < 9; ++inventoryColumn) {
-		Slot slot = Slot.inventorySlot(entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
+		Slot slot = new PlayerSlot(entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
 		slot.setTransformation(Transformation.translate(6 + inventoryColumn * 18, 82 + inventoryRow * 18, 0));
 		center.add(slot);
 	}
 }
 
 for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
-	Slot slot = Slot.inventorySlot(entity.inventory, hotbarIndex);
+	Slot slot = new PlayerSlot(entity.inventory, hotbarIndex);
 	slot.setTransformation(Transformation.translate(6 + hotbarIndex * 18, 140, 0));
 	center.add(slot);
 }

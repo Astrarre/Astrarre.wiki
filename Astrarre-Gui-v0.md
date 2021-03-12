@@ -1,5 +1,18 @@
 ## Astrarre Gui v0
 This is Astrarre's Gui API. It allows you to make serverside GUIs that are synced to the client, or completely clientside GUIs. It is paired with Astrarre's Rendering API to provide a simple and intuitive API interface for modders to use. This means you can write new GUIs easily with little to no understanding of rendering
+```gradle
+repositories {
+    maven {
+        url 'https://jitpack.io'
+    }
+}
+
+dependencies {
+    ...
+    modImplementation 'com.github.Astrarre.Astrarre:astrarre-gui-v0:3aea68210f'
+}
+```
+
 
 ### Client Synced Drawables
 Astrarre's ScreenHandler analog are client-synced Drawables, these are registered in `DrawableRegistry`. You create them on the server, which can then be serialized by ID to the client. The reason why we don't use the vanilla approach of just hoping the IDs happen to line up because the code is identical on both sides was that I felt it was too hacky, and because you need the server to tell the client to open the GUI anyways, latency wasn't a concern here.

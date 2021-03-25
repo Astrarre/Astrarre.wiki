@@ -225,7 +225,7 @@ public class TestDrawable extends Drawable {
 	...
 
 	@Override
-	protected void write0(RootContainer rootContainer, Output output) {
+	protected void write0(RootContainer rootContainer, NBTagView.Builder output) {
 		output.putInt("power", this.power);
 	}
 
@@ -311,7 +311,7 @@ Those packets are kind of verbose, you can use SyncedProperties with GUI compone
 ```java
 public class TestDrawable extends ADrawable implements Interactable {
 	...
-	public final SyncedProperty<Integer> power = this.createClientSyncedProperty(ToPacketSerializer.INTEGER, "power", 0);
+	public final SyncedProperty<Integer> power = this.createClientSyncedProperty(NBTagType.INTEGER, "power", 0);
 	...
 
 	public TestDrawable() {

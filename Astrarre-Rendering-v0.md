@@ -2,7 +2,7 @@
 This is Astrarre's Rendering API. It allows you to draw images, shapes, text, and items onto the screen. The abstraction is also very simple, so it does not require much prior knowledge to use. For the following examples, we will be using Astrarre-Gui-v0 which provides a default instance for us. If you are a fabric mod and wish to use the abstraction in a different place, then look for the class `MatrixGraphics`
 
 ### Graphics2d
-Graphics2d contains methods relating to drawing shapes, images, and tooltips on a 2d plane. The Graphics2d coordinate grid looks like this:
+Graphics2d contains methods relating to drawing shapes, images, and tooltips on a 2d plane. The Graphics2d coordinate grid looks like this:\
 ![coord grid](https://github.com/Astrarre/Astrarre/blob/main/wiki/ren_tut_0.png?raw=true)
 
 Few of the methods take a x/y coordinate for offset, to draw an object at an offset, or rotated, or scaled, use the `applyTransformation`'s method

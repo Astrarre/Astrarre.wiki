@@ -83,11 +83,13 @@ Well that's neat, ain't it? We're missing slots though, so let's add those
 ```java
 ...
 
+List<ASlot> hotbar = new ArrayList<>();
 for(int inventoryRow = 0; inventoryRow < 3; ++inventoryRow) {
 	for(int inventoryColumn = 0; inventoryColumn < 9; ++inventoryColumn) {
 		ASlot slot = new APlayerSlot(entity.inventory, inventoryColumn + inventoryRow * 9 + 9);
 		slot.setTransformation(Transformation.translate(6 + inventoryColumn * 18, 82 + inventoryRow * 18, 0));
 		center.add(slot);
+		hotbar.add(slot);
 	}
 }
 
@@ -95,6 +97,10 @@ for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
 	ASlot slot = new APlayerSlot(entity.inventory, hotbarIndex);
 	slot.setTransformation(Transformation.translate(6 + hotbarIndex * 18, 140, 0));
 	center.add(slot);
+	slot.linkAll(container, hotbar);
+	for (ASlot hotbarSlot : hotbar) {
+		hotbarSlot.link(container, slot);
+	}
 }
 ```
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_1.png?raw=true)

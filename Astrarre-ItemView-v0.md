@@ -35,5 +35,5 @@ ItemKey key2 = ItemKey.of(item);
 ## Serializer
 A small serialization/deserialization API for astrarre
 ```java
-Serializer<Id> ID = of(t -> Id.create(t.asString()), v -> NbtValue.of(NBTType.STRING, v.toString()));
+Serializer<Id> ID = Serializer.of(t -> Id.create(t.asString()), v -> NbtValue.of(NBTType.STRING, v.toString()));
 ```

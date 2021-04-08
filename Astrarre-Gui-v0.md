@@ -3,13 +3,13 @@ This is Astrarre's Gui API. It allows you to make serverside GUIs that are synce
 ```gradle
 repositories {
     maven {
-        url 'https://jitpack.io'
+        url 'https://storage.googleapis.com/devan-maven/'
     }
 }
 
 dependencies {
     ...
-    modImplementation 'com.github.Astrarre.Astrarre:astrarre-gui-v0:3aea68210f'
+    modImplementation 'io.github.astrarre:astrarre-gui-v0:0.0.0'
 }
 ```
 

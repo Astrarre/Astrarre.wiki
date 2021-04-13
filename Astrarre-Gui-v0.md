@@ -9,7 +9,7 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-gui-v0:0.0.0'
+    modImplementation 'io.github.astrarre:astrarre-gui-v0:1.0.0'
 }
 ```
 

@@ -135,7 +135,7 @@ public class TestDrawable extends ADrawable {
 	}
 
 	@Override
-	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, GuiGraphics graphics, float tickDelta) {
 		// this is where you render your component
 	}
 
@@ -164,7 +164,7 @@ public class TestDrawable extends Drawable {
 	... // we don't need to set the bounds in our input ctor
 
 	@Override
-	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, GuiGraphics graphics, float tickDelta) {
 		// this is where you render your component
 		// first we draw a background
 		graphics.fillRect(40, 9, Graphics3d.getARGB(255, 255,255));
@@ -274,7 +274,7 @@ public class TestDrawable extends Drawable implements Interactable {
 
 	private static final Transformation TRANSLATE = Transformation.translate(7, 0, 0);
 	@Override
-	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, GuiGraphics graphics, float tickDelta) {
 		graphics.drawTexture(AstrarreIcons.INFO);
 		try(Close close = graphics.applyTransformation(TRANSLATE)) { // shift the power bar 9 pixels to the right to leave space for the icon
 			// this is where you render your component
@@ -328,7 +328,7 @@ public class TestDrawable extends ADrawable implements Interactable {
 	...
 
 	@Override
-	protected void render0(RootContainer rootContainer, Graphics3d graphics, float tickDelta) {
+	protected void render0(RootContainer rootContainer, GuiGraphics graphics, float tickDelta) {
 		graphics.drawTexture(AstrarreIcons.INFO);
 		try (Close close = graphics.applyTransformation(TRANSLATE)) {
 			...

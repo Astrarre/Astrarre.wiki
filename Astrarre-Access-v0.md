@@ -22,7 +22,7 @@ The getter function is the function that actually grabs the value, so for exampl
 public class AccessTest { // don't actually use this example, read included access types and providers
 	public static final Access<Function<String, Integer>> TEST = new Access<>(IterFunc.NON_NULL);
 	public void register() {
-		TEST.andThen(s -> {
+		TEST.andThen(s -> { // adds a new getter function
 			if(s.contains("hello")) {
 				return 1;
 			}
@@ -56,4 +56,94 @@ functionAccess.forInstance(myInstance, i -> {return ...;}); // registers an API 
 functionAccess.forClassExact(SomeClass.class, i -> {return ...;}); // registers an API for instances of that specific class (and not subclasses)
 
 BiFunctionAccess<Input1, Input2, Output> biFunctionAccess = new BiFunctionAccess<>();
+```
+
+### Querying
+This is how to get API from Accesses
+```java
+WorldAccess<Type> worldAccess = ...
+Type a = worldAccess.get().get(Direction.XYZ, world, pos);
+Type b = worldAccess.get().get(Direction.XYZ, world, pos, state /*the blockstate at that position if you already have the value*/);
+Type c = worldAccess.get().get(Direction.XYZ, world, pos, state, entity /*the blockentity at that position if you already have the value*/);
+BlockCache cache = BlockCache.getOrCreate(world, pos); // check the javadocs for this class
+Type type = cache.get(worldAccess, Direction.XYZ);
+
+EntityAccess<Type> entityAccess = ...
+Type d = entityAccess.get().get(Direction.XYZ, entity);
+
+FunctionAccess<Input, Output> functionAccess = ...
+Output e = functionAccess.get().apply(input); 
+
+BiFunctionAccess<Input1, Input2, Output> biFunctionAccess = ...
+Output f = biFunctionAccess.get().apply(input1, input2);
+```
+
+### Providers
+These are functions you implement on classes to interface with API API, they must have their respective `addProviderFunction`s enabled
+```java
+public class MyBlockEntity extends BlockEntity implements BlockEntityProvider {
+	public Type myApi = ...;
+	@Override
+	public @Nullable Object get(Access<?> access, Direction face) {
+		if(access == MyAccesses.SOME_ACCESS && someCondition) {
+			return this.myApi;
+		}
+		return null;
+	}
+}
+```
+
+```java
+public class MyBlock extends Block implements BlockProvider {
+	@Override
+	public @Nullable Object get(Access<?> access, Direction face, BlockState state, World world, BlockPos pos) {
+		if(access == MyAccesses.SOME_ACCESS && someCondition) {
+			return new MyBlockApi();
+		}
+		return null;
+	}
+}
+```
+
+```java
+public class MyEntity extends Entity implements EntityProvider {
+	public Type myApi = ...;
+	@Override
+	public @Nullable Object get(Access<?> access, Direction face) {
+		if(access == MyAccesses.SOME_ACCESS && someCondition) {
+			return this.myApi;
+		}
+		return null;
+	}
+}
+```
+
+```java
+public class MyObject implements Provider {
+	public Type myApi = ...;
+	@Override
+	public @Nullable Object get(Access<?> access) {
+		if(access == MyAccesses.SOME_ACCESS && someCondition) {
+			return this.myApi;
+		}
+		return null;
+	}
+}
+```
+
+### Interdependency
+Accesses can depend on other Accesses, even circularly:
+```java
+Access<Type> a = ...
+Access<Type> b = ...
+// this is valid
+a.dependsOn(b);
+b.dependsOn(a);
+```
+And you can map between Accesses of different types
+```java
+Access<TypeA> a = ...
+Access<TypeB> b = ...
+a.dependsOn(b, a -> return TypeB.fromA(a));
+b.dependsOn(a, b -> return TypeA.fromB(b));
 ```

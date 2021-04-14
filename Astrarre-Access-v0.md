@@ -144,6 +144,6 @@ And you can map between Accesses of different types
 ```java
 Access<TypeA> a = ...
 Access<TypeB> b = ...
-a.dependsOn(b, a -> return TypeB.fromA(a));
-b.dependsOn(a, b -> return TypeA.fromB(b));
+a.dependsOn(b, a -> TypeB.fromA(a));
+b.dependsOn(a, b -> TypeA.fromB(b));
 ```

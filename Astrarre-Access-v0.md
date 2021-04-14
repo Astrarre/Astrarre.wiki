@@ -20,7 +20,15 @@ The getter function is the function that actually grabs the value, so for exampl
 
 ```java
 public class AccessTest { // don't actually use this example, read included access types and providers
-	public static final Access<Function<String, Integer>> TEST = new Access<>(IterFunc.NON_NULL);
+	public static final Access<Function<String, Integer>> TEST = new Access<>(getters -> string -> {
+		for(Function<String, Integer> function : getter) {
+			Integer result = function.apply(string);
+			if(result != null) {
+				return result;
+			}
+		}
+		return null;
+	});
 	public void register() {
 		TEST.andThen(s -> { // adds a new getter function
 			if(s.contains("hello")) {

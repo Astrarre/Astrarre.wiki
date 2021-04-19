@@ -59,11 +59,11 @@ entityAccess.addEntityProviderFunctions(); // adds support for EntityProvider
 entityAccess.forType(EntityType.ARROW, (dir, entity) -> {return ...;}); // registers an API for a specific Entity Type
 entityAccess.ifHas(EquipmentSlot.HEAD, Items.IRON_HELMET, (dir, entity) -> {return ...;}); // registers an API for any entity that's wearing an iron helmet on it's head
 
-ItemAccess<Type, ContainerType> itemAccess = new ItemAccess<>();
-// analog: DyeableItem == ItemAccess<DyeableItem, Void>
+ItemAccess<ContainerType, Type> itemAccess = new ItemAccess<>();
+// analog: DyeableItem == ItemAccess<Void, DyeableItem>
 // analog: inventory from shulker == ItemAccess<Inventory, Inventory>
-// example: fluid participant with inventory == ItemAccess<Participant<Fluid>, Inventory>
-// example: fluid participant with item participant == ItemAccess<Participant<Fluid>, Participant<Item>>
+// example: fluid participant with inventory == ItemAccess<Inventory, Participant<Fluid>>
+// example: fluid participant with item participant == ItemAccess<Participant<Item>, Participant<Fluid>>
 itemAccess.addItemProviderFunctions(); // adds support for ItemProvider
 itemAccess.forItem(Items.ARROW, (direction, key, count, container) -> {return ...;}
 itemAccess.forItemKey(ItemKey.of(...), (direction, key, count, container) -> {return ...;}

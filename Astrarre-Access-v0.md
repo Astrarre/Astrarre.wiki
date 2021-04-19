@@ -47,15 +47,26 @@ Here's a quick crash course on the provided `Access` subclasses that add extra f
 ```java
 // default constructor chooses first non-null value
 WorldAccess<Type> worldAccess = new WorldAccess<>(); // get API from blocks
+// analog: HopperBlockEntity#getInventoryAt == WorldAccess<Inventory>
 worldAccess.addWorldProviderFunctions(); // adds support for BlockProvider and BlockEntityProvider
 worldAccess.forBlock(Blocks.STONE, (WorldFunction.NoBlock<Type>) (dir, world, pos) -> {return ...;}); // registers an API for a specific block
 worldAccess.forBlockState(Blocks.FURNACE.getDefaultBlockState().with(Properties.LIT, true), (WorldFunction.NoBlockEntity<Type>) (dir, world, pos, state) -> {return ...;}); // register an API for a specific blockstate
 worldAccess.forBlockEntity(BlockEntityType.CHEST, (dir, world, pos, state, entity) -> {return ...;}); // registers an API for a specific BlockEntity
 
 EntityAccess<Type> entityAccess = new EntityAccess<>(); // get API from entities
+// analog: HopperBlockEntity#getInventoryAt == EntityAccess<Inventory>
 entityAccess.addEntityProviderFunctions(); // adds support for EntityProvider
 entityAccess.forType(EntityType.ARROW, (dir, entity) -> {return ...;}); // registers an API for a specific Entity Type
 entityAccess.ifHas(EquipmentSlot.HEAD, Items.IRON_HELMET, (dir, entity) -> {return ...;}); // registers an API for any entity that's wearing an iron helmet on it's head
+
+ItemAccess<Type, ContainerType> itemAccess = new ItemAccess<>();
+// analog: DyeableItem == ItemAccess<DyeableItem, Void>
+// analog: inventory from shulker == ItemAccess<Inventory, Inventory>
+// example: fluid participant with inventory == ItemAccess<Participant<Fluid>, Inventory>
+// example: fluid participant with item participant == ItemAccess<Participant<Fluid>, Participant<Item>>
+itemAccess.addItemProviderFunctions(); // adds support for ItemProvider
+itemAccess.forItem(Items.ARROW, (direction, key, count, container) -> {return ...;}
+itemAccess.forItemKey(ItemKey.of(...), (direction, key, count, container) -> {return ...;}
 
 FunctionAccess<Input, Output> functionAccess = new FunctionAccess<>();
 functionAccess.addProviderFunction(); // adds support for Provider
@@ -102,7 +113,7 @@ public class MyBlockEntity extends BlockEntity implements BlockEntityProvider {
 ```
 
 ```java
-public class MyBlock extends Block implements BlockProvider {
+public class MyBlock extends Block implements BlockProvider<BlockApi> {
 	@Override
 	public @Nullable Object get(Access<?> access, Direction face, BlockState state, World world, BlockPos pos) {
 		if(access == MyAccesses.SOME_ACCESS && someCondition) {
@@ -120,6 +131,18 @@ public class MyEntity extends Entity implements EntityProvider {
 	public @Nullable Object get(Access<?> access, Direction face) {
 		if(access == MyAccesses.SOME_ACCESS && someCondition) {
 			return this.myApi;
+		}
+		return null;
+	}
+}
+```
+
+```java
+public class MyItem implements ItemProvider {
+	@Override
+	public @Nullable Object get(Access<?> access, Direction direction, ItemKey key, int count, Object container) {
+		if(access == MyAccesses.SOME_ACCESS && someCondition) {
+			return new MyItemApi(direction, key, count, container);
 		}
 		return null;
 	}

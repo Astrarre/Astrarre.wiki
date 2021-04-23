@@ -1,7 +1,9 @@
 # Transactions
 In an ideal transfer API, you would clone all the containers you want to do operations from, do operations on them (eg. extract fluids) and if the result is acceptable, merge the containers with their real counterparts or if it's not acceptable, delete the clones. Transactions allow you to do this, but without sacrificing much performance. 
 <details>
-<summary>Justification</summary>
+<summary>Justification 
+
+(Not important for API, all u need to know is that transactions **good** simulation **bad**)</summary>
 
 ### [Video](https://youtu.be/wED-KK5XEUU)
 ## Why?

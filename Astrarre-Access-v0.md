@@ -1,5 +1,8 @@
 ## Astrarre Access v0
 This is Astrarre's API API. It exists to make it easy to write extensible APIs for Minecraft. As a result, this is an extremely abstract API. This serves as a replacement to the traditional "implement interface on BlockEntity". It makes it more flexible and means you don't need mixin to implement mod interfaces on vanilla blocks.
+
+### Essentially, it is a more extensible replacement for `ThingBlockProvider` (making interfaces to implement on Blocks and Items)
+
 ```gradle
 repositories {
     maven {

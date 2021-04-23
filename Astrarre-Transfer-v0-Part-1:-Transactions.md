@@ -3,6 +3,7 @@ In an ideal transfer API, you would clone all the containers you want to do oper
 <details>
 <summary>Justification</summary>
 
+### [Video](https://youtu.be/wED-KK5XEUU)
 ## Why?
 To understand why Transactions are superior, we first have to understand the alternatives.
 ### Direct

@@ -26,7 +26,7 @@ public interface Participant<T> {
 This doesn't cut it for buckets for example, who can only transfer in full amounts. If a bucket tried to insert 1 bucket's worth of fluid (81,000 droplets) and the target container could only take say, 40,000 droplets, there would be nowhere the bucket could put the extra 41,000 droplets.
 
 ### Simulation
-Simulation is also very simple and is the most common transfer API type, and implementation is easy as well. However, it also has problems
+Simulation is also very simple and is the most common transfer API type (forge, LBA), and implementation is easy as well. However, it also has problems
 <details><summary>Example API Surface</summary>
 
 ```java

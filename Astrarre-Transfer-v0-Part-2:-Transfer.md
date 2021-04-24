@@ -40,7 +40,7 @@ public class MyItem extends AstrarreTransferTooltippedItem /*just Item works as 
 	}
 }
 ```
-Next, we want to insert some amount of water into it. Right now we don't need transaction functionality, so we pass Transaction.GLOBAL as the transaction instance. The returned value is how much water was **actually inserted** remember that, it is **NOT THE REMAINDER**!
+Next, we want to insert some amount of water into it. Right now we don't need transaction functionality, so we pass Transaction.GLOBAL as the transaction instance. The returned value is how much water was **actually inserted**. Remember that: It is **NOT THE REMAINDER**!
 
 ```java
 int inserted = participant.insert(Transaction.GLOBAL, Fluids.WATER, Droplet.BOTTLE);

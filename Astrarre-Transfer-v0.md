@@ -1,5 +1,7 @@
 # What
-A transfer API is a generic API for transferring (shocking I know) fluids, items, anything really, between mods and blocks. Basically a fluid API, and better Inventory API, and whatever else you want in one neat package.
+A transfer API is a generic API for transferring (shocking I know) fluids, items, anything really, between mods and blocks. Basically a fluid API, and better Inventory API, and whatever else you want in one neat package. 
+
+Astrarre transfer has **bidirectional** compatibility with LBA. When using the item API with the compatibility module (astrarre-transfer-compat-v0) it has bidirectional compatibility with `Inventory`!
 
 # Why
 Compatibility, by having one interface for mods to transfer fluids between, pipes and machines from different mods can interact seamlessly

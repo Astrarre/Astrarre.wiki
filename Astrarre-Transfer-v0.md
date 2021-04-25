@@ -7,10 +7,10 @@ Compatibility, by having one interface for mods to transfer fluids between, pipe
 # I'm convinced
 [**Video Form**](https://www.youtube.com/watch?v=wED-KK5XEUU&list=PLMlDdPRMbfNx86L4kcLLDW8qOkP7duIUS)
 
-[Part 1 (important)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-1:-Transactions)
-[Part 2 (Transfering from/to containers)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-2:-Transfer)
-[Part 3 (custom item fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-3:-Item-API-API)
-[Part 4 (custom block fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-4:-Block-&-Bits)
+ 1) [Part 1 (important)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-1:-Transactions)
+ 2) [Part 2 (Transfering from/to containers)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-2:-Transfer)
+ 3) [Part 3 (custom item fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-3:-Item-API-API)\
+ 4) [Part 4 (custom block fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-4:-Block-&-Bits)
 
 ## I'm not convinced
 Read the `justification` spoiler in part 1 of transfer documentation

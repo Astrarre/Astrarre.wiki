@@ -1,0 +1,16 @@
+# What
+A transfer API is a generic API for transferring (shocking I know) fluids, items, anything really, between mods and blocks. Basically a fluid API, and better Inventory API, and whatever else you want in one neat package.
+
+# Why
+Compatibility, by having one interface for mods to transfer fluids between, pipes and machines from different mods can interact seamlessly
+
+# I'm convinced
+[**Video Form**](https://www.youtube.com/watch?v=wED-KK5XEUU&list=PLMlDdPRMbfNx86L4kcLLDW8qOkP7duIUS)
+
+[Part 1 (important)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-1:-Transactions)
+[Part 2 (Transfering from/to containers)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-2:-Transfer)
+[Part 3 (custom item fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-3:-Item-API-API)
+[Part 4 (custom block fluid container)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-4:-Block-&-Bits)
+
+## I'm not convinced
+Read the `justification` spoiler in part 1 of transfer documentation

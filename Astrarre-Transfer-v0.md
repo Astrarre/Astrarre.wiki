@@ -16,9 +16,9 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-transfer-v0-fabric:1.0.2'
+    modImplementation 'io.github.astrarre:astrarre-transfer-v0-fabric:1.1.0'
     // if JiJ
-    include('io.github.astrarre:astrarre-access-v0-fabric:1.0.2')
+    include('io.github.astrarre:astrarre-access-v0-fabric:1.1.0')
     include('io.github.astrarre:astrarre-util-v0-fabric:1.0.0')
     include('io.github.astrarre:astrarre-itemview-v0-fabric:1.0.0')
     // if want inventory compat, don't worry there is no API

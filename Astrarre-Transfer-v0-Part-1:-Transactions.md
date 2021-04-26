@@ -1,4 +1,7 @@
 # Transactions
+[Video](https://www.youtube.com/watch?v=ktFFjpHWYMQ&lc=UgyoBcIGGNxiPJw66It4AaABAg)
+
+
 In an ideal transfer API, you would clone all the containers you want to do operations from, do operations on them (eg. extract fluids) and if the result is acceptable, merge the containers with their real counterparts or if it's not acceptable, delete the clones. Transactions allow you to do this, but without sacrificing much performance. 
 <details>
 <summary>Justification 
@@ -73,5 +76,3 @@ requestedIronBlocks -= iron_ingots / 9; // and craft one from the 9 ingots we ha
 # Virtual State
 Virtual State is the easiest form to document how transactions work, so we'll go over that first. The virtual state is what the name suggests, a 'fake copy' of the current state that can be operated on. For example, let's say you extract 1/3 of a bucket from a cauldron twice, the cauldron would create a virtual state of itself and extract from that, then extract again. If you wanted to ensure you got exactly 2/3 of a bucket, and you did, then you would commit the transaction, but if it wasn't a cauldron but a tank with 1/2 buckets of fluid in it, you would abort the transaction, causing the virtual states to be discarded.
 ![transaction](https://github.com/Astrarre/Astrarre/blob/main/wiki/transfer_tut_0.png?raw=true)
-### [Video](https://www.youtube.com/watch?v=ktFFjpHWYMQ&lc=UgyoBcIGGNxiPJw66It4AaABAg)
-

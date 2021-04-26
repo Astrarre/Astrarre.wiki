@@ -12,11 +12,11 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-access-v0:1.0.0'
+    modImplementation 'io.github.astrarre:astrarre-access-v0-fabric:1.0.0'
     // if JiJ
-    include(modImplementation('io.github.astrarre:astrarre-access-v0:1.0.0'))
-    include('io.github.astrarre:astrarre-util-v0:1.0.0')
-    include('io.github.astrarre:astrarre-itemview-v0:1.0.0')
+    include(modImplementation('io.github.astrarre:astrarre-access-v0-fabric:1.0.0'))
+    include('io.github.astrarre:astrarre-util-v0-fabric:1.0.0')
+    include('io.github.astrarre:astrarre-itemview-v0-fabric:1.0.0')
 }
 ```
 

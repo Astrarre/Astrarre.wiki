@@ -7,6 +7,24 @@ Astrarre transfer has **bidirectional** compatibility with LBA. When using the i
 Compatibility, by having one interface for mods to transfer fluids between, pipes and machines from different mods can interact seamlessly
 
 # I'm convinced
+```gradle
+repositories {
+    maven {
+        url 'https://storage.googleapis.com/devan-maven/'
+    }
+}
+
+dependencies {
+    ...
+    modImplementation 'io.github.astrarre:astrarre-transfer-v0:1.0.0'
+    // if JiJ
+    include('io.github.astrarre:astrarre-access-v0:1.0.0')
+    include('io.github.astrarre:astrarre-util-v0:1.0.0')
+    include('io.github.astrarre:astrarre-itemview-v0:1.0.0')
+    // if want inventory compat, don't worry there is no API
+    include('io.github.astrarre:astrarre-transfer-compat-v0:0.0.0);
+}
+```
 [**Video Form**](https://www.youtube.com/watch?v=wED-KK5XEUU&list=PLMlDdPRMbfNx86L4kcLLDW8qOkP7duIUS)
 
  1) [Part 1 (important)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-1:-Transactions)

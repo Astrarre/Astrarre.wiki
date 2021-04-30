@@ -79,6 +79,7 @@ public class TestItem extends Item {
 Opening it should create a GUI that looks something like this\
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_0.png?raw=true)
 
+### Adding Inventory Slots
 Well that's neat, ain't it? We're missing slots though, so let's add those
 ```java
 ...

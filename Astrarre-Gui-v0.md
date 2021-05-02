@@ -107,7 +107,7 @@ for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
 ```
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_1.png?raw=true)
 
-Easy right? This can also all be done for you via `ContainerGUI`
+Easy right? This can also all be done for you via `ContainerGUI`, if using with REI, take a look at the [Test Mod](https://github.com/Astrarre/Astrarre/blob/main/src/testmod/java/io/github/astrarre/testmod/TestModREIPlugin.java)
 
 There are other Drawables in the API, but now it's time to learn how to make your own.
 

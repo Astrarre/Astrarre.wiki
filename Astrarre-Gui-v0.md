@@ -9,7 +9,8 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-gui-v0-fabric:1.0.0'
+    modImplementation 'io.github.astrarre:astrarre-gui-v0-fabric:1.2.0' // includes needed fapi modules
+    //modImplementation 'io.github.astrarre:astrarre-gui-v0-fabric-lite:1.2.0' does not
 }
 ```
 

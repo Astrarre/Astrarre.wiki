@@ -107,7 +107,9 @@ for(int hotbarIndex = 0; hotbarIndex < 9; ++hotbarIndex) {
 ```
 ![result](https://github.com/Astrarre/Astrarre/blob/main/wiki/gui_tut_1.png?raw=true)
 
-Easy right? There are other Drawables in the API, but now it's time to learn how to make your own.
+Easy right? This can also all be done for you via `ContainerGUI`
+
+There are other Drawables in the API, but now it's time to learn how to make your own.
 
 Making your own drawable
 ---

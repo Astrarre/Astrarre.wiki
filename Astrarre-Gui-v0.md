@@ -29,7 +29,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 public class TestModGui {
         // to open our gui, we simply call this method and the gui will be sent to the client
 	public static void open(ServerPlayerEntity entity) {
-		RootContainer.open((NetworkMember) entity, container -> open(entity, container));
+		RootContainer.openC((NetworkMember) entity, container -> open(entity, container));
 	}
 	
 	protected static void open(ServerPlayerEntity entity, RootContainer container) {

@@ -15,7 +15,7 @@ dependencies {
 }
 ```
 
-**Versions can be found on the main [readme](https://github.com/Astrarre/Astrarre/blob/main/README.md)for this project**
+**Versions can be found on the main [readme](https://github.com/Astrarre/Astrarre/blob/main/README.md) for this project**
 
 ### Client Synced Drawables
 Astrarre's ScreenHandler analog are client-synced Drawables, these are registered in `DrawableRegistry`. You create them on the server, which can then be serialized by ID to the client. The reason why we don't use the vanilla approach of just hoping the IDs happen to line up because the code is identical on both sides was that I felt it was too hacky, and because you need the server to tell the client to open the GUI anyways, latency wasn't a concern here.

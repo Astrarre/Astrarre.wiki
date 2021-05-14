@@ -1,4 +1,19 @@
 ## Astrarre Rendering v0
+```groovy
+repositories {
+    maven {
+        url 'https://storage.googleapis.com/devan-maven/'
+    }
+}
+
+dependencies {
+    ...
+    modImplementation 'io.github.astrarre:astrarre-rendering-v0-fabric:<version>'
+    //modImplementation 'io.github.astrarre:astrarre-rendering-v0-fabric-lite:<version>' does not include fapi deps
+}
+```
+**Versions can be found on the main [readme](https://github.com/Astrarre/Astrarre/blob/main/README.md) for this project**
+
 This is Astrarre's Rendering API. It allows you to draw images, shapes, text, and items onto the screen. The abstraction is also very simple, so it does not require much prior knowledge to use. For the following examples, we will be using Astrarre-Gui-v0 which provides a default instance for us. If you are a fabric mod and wish to use the abstraction in a different place, then look for the class `MatrixGraphics`
 
 ### Graphics2d

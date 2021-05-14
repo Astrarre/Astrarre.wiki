@@ -16,15 +16,18 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-transfer-v0-fabric:1.1.0'
+    modImplementation 'io.github.astrarre:astrarre-transfer-v0-fabric:<version>'
     // if JiJ
-    include('io.github.astrarre:astrarre-access-v0-fabric:1.1.0')
-    include('io.github.astrarre:astrarre-util-v0-fabric:1.0.0')
-    include('io.github.astrarre:astrarre-itemview-v0-fabric:1.0.0')
+    include('io.github.astrarre:astrarre-access-v0-fabric:<version>')
+    include('io.github.astrarre:astrarre-util-v0-fabric:<version>')
+    include('io.github.astrarre:astrarre-itemview-v0-fabric:<version>')
     // if want inventory compat, don't worry there is no API
-    include('io.github.astrarre:astrarre-transfer-compat-v0-fabric:0.0.0);
+    include('io.github.astrarre:astrarre-transfer-compat-v0-fabric:<version>);
 }
 ```
+
+**Versions can be found on the main [readme](https://github.com/Astrarre/Astrarre/blob/main/README.md) for this project**
+
 [**Video Form**](https://www.youtube.com/watch?v=wED-KK5XEUU&list=PLMlDdPRMbfNx86L4kcLLDW8qOkP7duIUS)
 
  1) [Part 1 (important)](https://github.com/Astrarre/Astrarre/wiki/Astrarre-Transfer-v0-Part-1:-Transactions)

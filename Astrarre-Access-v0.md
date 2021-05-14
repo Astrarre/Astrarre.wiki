@@ -12,14 +12,14 @@ repositories {
 
 dependencies {
     ...
-    modImplementation 'io.github.astrarre:astrarre-access-v0-fabric:1.0.0'
+    modImplementation 'io.github.astrarre:astrarre-access-v0-fabric:<version>'
     // if JiJ
-    include(modImplementation('io.github.astrarre:astrarre-access-v0-fabric:1.0.0'))
-    include('io.github.astrarre:astrarre-util-v0-fabric:1.0.0')
-    include('io.github.astrarre:astrarre-itemview-v0-fabric:1.0.0')
+    include(modImplementation('io.github.astrarre:astrarre-access-v0-fabric:<version>'))
+    include('io.github.astrarre:astrarre-util-v0-fabric:<version>')
+    include('io.github.astrarre:astrarre-itemview-v0-fabric:<version>')
 }
 ```
-
+**Versions can be found on the main [readme](https://github.com/Astrarre/Astrarre/blob/main/README.md) for this project**
 
 ### Accesses
 `Access` is the main class of the API, its generic parameter is the "getter" function, and the constructor is the "combining function". It is essentially an advanced collection of functions. You can add your own getter functions to it.

@@ -97,7 +97,7 @@ Here's some testing code you can slap into the item class
 public ActionResult useOnBlock(ItemUsageContext context) {
 	World world = context.getWorld();
 	if (!world.isClient) {
-		ReplacingParticipant<ItemKey> participant = FabricParticipants.of(context.getPlayer().inventory);
+		ReplacingParticipant<ItemKey> participant = FabricParticipants.forPlayerInventory(context.getPlayer().inventory);
 		Participant<Fluid> fluidCell = FabricParticipants.FLUID_ITEM.get().get(null, ItemKey.of(context.getStack()), 1, participant);
 		fluidCell.insert(Transaction.GLOBAL, Fluids.WATER, 100); // should make the fluid cell a 'water cell'
 		System.out.println(fluidCell.insert(Transaction.GLOBAL, Fluids.LAVA, 100)); // this should print zero, because u can't insert lava into a water cell

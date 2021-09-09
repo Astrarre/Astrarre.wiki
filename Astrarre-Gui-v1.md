@@ -183,3 +183,6 @@ bar.onChange.andThen((old, new) -> {...});
 panel.add(bar.withButtons()); // creates a new APanel with the scroll bar and up and down buttons
 ```
 
+## Networking
+
+

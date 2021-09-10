@@ -187,3 +187,11 @@ panel.add(bar.withButtons()); // creates a new APanel with the scroll bar and up
 PacketHandler is the class you use for networking. Packets are identified via a hash, this is done to avoid needing registration, which I hate.
 To send a packet to the client, make a subclass of the `PacketKey` class with an id and any extra data that may help distinguish your key from others of the same type. For an example, u can see `SlotKey`.
 
+## Custom Components
+soon:tm:
+```java
+public class MyComponent extends AComponent {
+
+
+}
+```

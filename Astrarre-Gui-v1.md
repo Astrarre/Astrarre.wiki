@@ -129,8 +129,8 @@ ServerPanel.openHandled(player, (comms, ARootPanel root) -> {
 
         // TODO: construct the clientside display for your inventory, left as an exercise for the reader
 }, (comms, serverPanel) -> {
-        SlotKey.linkAllFromServer(comms, serverPanel, keys); // links the key with the clientside counterpart
-        SlotKey.linkAllFromServer(comms, serverPanel, inv);
+        inv.forEach(k -> k.sync(communication, panel));
+        keys.forEach(k -> k.sync(communication, panel));
 });
 ```
 

@@ -188,10 +188,76 @@ PacketHandler is the class you use for networking. Packets are identified via a 
 To send a packet to the client, make a subclass of the `PacketKey` class with an id and any extra data that may help distinguish your key from others of the same type. For an example, u can see `SlotKey`.
 
 ## Custom Components
-soon:tm:
+Astrarre's Component API comes with astrarre-rendering-v1 which adds a nice rendering abstraction to the game
+
+## Rendering
 ```java
-public class MyComponent extends AComponent {
+import io.github.astrarre.gui.v1.api.component.AComponent;
+import io.github.astrarre.gui.v1.api.listener.cursor.Cursor;
+import io.github.astrarre.rendering.v1.api.space.Render3d;
+import io.github.astrarre.rendering.v1.api.space.item.ModelTransformType;
+import io.github.astrarre.rendering.v1.api.util.AngleFormat;
 
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 
+public class TestCustomComponent extends AComponent {
+	public TestCustomComponent() {
+		this.setBounds(100, 100); // bounds are used by mouse listeners and aligners like AList
+		this.lockBounds(true); // this locks the bounds, you can unlock it, but no one else can (the method is protected)
+	}
+
+	@Override
+	protected void render0(Cursor cursor, Render3d render) {
+		render.fill().rect(0xff00ff00, 0, 0, 100, 100);
+
+		// renders a glow item frame 16x16 pixels
+		render.item().render(ModelTransformType.Standard.GUI, new ItemStack(Items.GLOW_ITEM_FRAME));
+
+		// renders a line from 0, 0 to 100, 100
+		render.line(0xff00ff00, 0, 0, 100, 100);
+
+		// rotates the renderer 90 degrees about 0, 0, all rendering within the try-with-resources will be transformed
+		try(var ignore = render.rotate(AngleFormat.DEGREES, 90)) {
+			// translates the renderer 10 pixels down and to the right
+			try(var ignore1 = render.translate(10, 10)) {
+				render.text(true).render("hello!"); // renders "hello!" as text with the minecraft shadow text
+			}
+		}
+
+		try(var ignore = render.scale(2, 2)) {
+			render.text(false).render("bru");
+		}
+	}
+
+	/**
+	 * If your component's bounds is not rectangle, you can override this method to filter mouse events or {@link #onMouseEnter(Cursor, Render3d)}/{@link #onMouseExit(Cursor, Render3d)}
+	 */
+	@Override
+	public boolean inBounds(float x, float y) {
+		return super.inBounds(x, y);
+	}
+
+	@Override
+	protected void onMouseEnter(Cursor cursor, Render3d render) {
+		// a mouse listener not required for this, this is handled by AComponent
+		// this event is fired when the cursor enters the component
+	}
+
+	@Override
+	protected void onMouseExit(Cursor cursor, Render3d render) {
+		// same goes for this
+
+		// this.pre and this.post are utility classes that allow you to "store" bits of rendering code
+		// for example this will be executed after render0 for the next 500 milliseconds after the user's cursor leaves
+		// the component
+		this.post.putTimed("test", (c, r) -> {
+			r.fill().rect(0xaaff0000, 0, 0, 100, 100);
+		}, 500);
+	}
 }
 ```
+
+
+## MouseListener
+Components can listen to mouse events (eg. when the client clicks on the component)

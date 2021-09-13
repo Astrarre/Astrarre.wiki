@@ -106,6 +106,7 @@ ServerPanel.openHandled(player, (comms, ARootPanel root) -> {
 	ACenteringPanel panel = new ACenteringPanel(root, 320, 240);
 	panel.add(new AIcon(new ContainerBackgroundIcon(320, 240)); 
 
+        // this is primarily an example to show you how the API works, there's a utility method that does this for you (ASlot#playerInv)
         // grids and lists auto-align components inside of them, they're quite handy
         AList playerInv = new AList(Axis2d.Y);
 	AGrid mainInventory = new AGrid(18, 9, 3); // 9x3 grid of 18x slots

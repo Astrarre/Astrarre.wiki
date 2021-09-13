@@ -44,10 +44,10 @@ If we want to add components to the center of the screen, we can do that easily 
 
 ```java
 ARootPanel root = ...;
-ACenteringPanel panel = new ACenteringPanel(root, 320 /*width of your gui in pixels*/, 240 /*height of your gui in pixels*/);
+// ACenteringPanel finds the bounds of all it's components and centers itself based on that.
+// Since there is only one button in this gui, the button will be moved to the center of the screen
 
-// creates one of those flat buttons, they kinda look like inverted slots
-// it is positioned at the top left corner of this centered panel
+ACenteringPanel panel = new ACenteringPanel(root);
 panel.add(AButton.icon(Icons.Groups.button(8, 8))); 
 ```
 
@@ -57,10 +57,10 @@ We can move the button around, rotate it or scale it via the `Transform3d` which
 
 ```java
 ARootPanel root = ...;
-ACenteringPanel panel = new ACenteringPanel(root, 320, 240);
+ACenteringPanel panel = new ACenteringPanel(root);
 
 // moves the button 10 pixels to the right and down
-panel.add(AButton.icon(Icons.Groups.button(8, 8)).with(Transform3d.translate(10, 10, 0))); 
+panel.add(AButton.icon(Icons.Groups.button(8, 8)).with(Transform3d.translate(10, 10, 0)));
 ```
 
 Most vanilla GUIs have a darkened background, that can be done via
@@ -73,7 +73,7 @@ And most inventory GUIs have that white background on them, the 3d looking one. 
 
 ```java
 ARootPanel root = ...;
-ACenteringPanel panel = new ACenteringPanel(root, 320, 240);
+ACenteringPanel panel = new ACenteringPanel(root);
 panel.add(new AIcon(new ContainerBackgroundIcon(320, 240)); // AIcon is a component that displays an Icon you can attach a hover handler for tooltips to it.
 ```
 
@@ -103,7 +103,7 @@ inv.forEach(k -> k.linkAll(keys));
 
 ServerPanel.openHandled(player, (comms, ARootPanel root) -> {
 	root.darkBackground(true);
-	ACenteringPanel panel = new ACenteringPanel(root, 320, 240);
+	ACenteringPanel panel = new ACenteringPanel(root);
 	panel.add(new AIcon(new ContainerBackgroundIcon(320, 240)); 
 
         // this is primarily an example to show you how the API works, there's a utility method that does this for you (ASlot#playerInv)
@@ -161,9 +161,14 @@ This can be done via a custom implementation of SlotKey, or by enforcing it in y
 In some cases you don't really care if the client can bypass this lock, it may be just there for user experience, so this is a useful utility.
 
 ### AButton extends AHoverableComponent implements AToggleableComponent
-It's a button, not much more needs to be said.
 ```java
 AButton button = new AButton(Icons.Groups.INFO, c -> {...}); // creates a button based on an icon group
+
+// adds another button state, with 2 states it's like a toggleable button
+button.addState(Icon.Groups.X, c -> {...});
+
+// though u can always just do this
+AButton button = AButton.toggle(Icons.Groups.INFO, Icons.Groups.X, (cursor, state) -> {...});
 ```
 
 ### ACenteringPanel

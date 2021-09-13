@@ -1,4 +1,4 @@
-# Astrarre Gui v0
+# Astrarre Gui v1
 This is Astrarre's GUI API. It exists to assist developers in making GUIs and components for those GUIs. It comes with a rendering abstraction that allows anyone, regardless of background, to create their own components using an intuitive API.
 
 ```gradle

@@ -163,8 +163,7 @@ In some cases you don't really care if the client can bypass this lock, it may b
 ### AButton extends AHoverableComponent implements AToggleableComponent
 It's a button, not much more needs to be said.
 ```java
-AButton button = AButton.icon(Icons.Groups.INFO); // creates a button based on an icon group
-button.onClick(c -> {...});
+AButton button = new AButton(Icons.Groups.INFO, c -> {...}); // creates a button based on an icon group
 ```
 
 ### ACenteringPanel
